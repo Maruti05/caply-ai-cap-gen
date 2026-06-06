@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import '../services/admob_service.dart';
 
@@ -53,21 +52,19 @@ class _AdBannerWidgetState extends State<AdBannerWidget> {
             _isLoading = false;
             _retryCount = 0;
             _safeSetState();
-            if (kDebugMode) debugPrint('[AdBanner] Loaded');
+            debugPrint('[AdBanner] Loaded');
           },
           onAdFailedToLoad: (_, error) {
             if (_isDisposed) return;
             _bannerAd = null;
             _isLoaded = false;
             _isLoading = false;
-            if (kDebugMode) {
-              debugPrint('[AdBanner] Failed: ${error.code} ${error.message}');
-            }
+            debugPrint('[AdBanner] Failed: code=${error.code} message=${error.message}');
             _safeSetState();
             _scheduleRetry();
           },
           onAdImpression: (_) {
-            if (kDebugMode) debugPrint('[AdBanner] Impression');
+            debugPrint('[AdBanner] Impression');
           },
         ),
       );
@@ -76,22 +73,20 @@ class _AdBannerWidgetState extends State<AdBannerWidget> {
         _isLoading = false;
         _safeSetState();
       }
-      if (kDebugMode) debugPrint('[AdBanner] Error: $e');
+      debugPrint('[AdBanner] Error: $e');
       _scheduleRetry();
     }
   }
 
   void _scheduleRetry() {
     if (_isDisposed || _retryCount >= _maxRetries) {
-      if (kDebugMode) debugPrint('[AdBanner] Max retries reached, giving up');
+      debugPrint('[AdBanner] Max retries reached, giving up');
       return;
     }
     _retryCount++;
     const delays = [5, 15, 45];
     final seconds = delays[_retryCount - 1];
-    if (kDebugMode) {
-      debugPrint('[AdBanner] Retry $_retryCount/$_maxRetries in ${seconds}s');
-    }
+    debugPrint('[AdBanner] Retry $_retryCount/$_maxRetries in ${seconds}s');
     Future.delayed(Duration(seconds: seconds), () {
       if (!_isDisposed) _loadAd();
     });
