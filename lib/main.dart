@@ -19,14 +19,8 @@ Future<void> main() async {
     DeviceOrientation.portraitDown,
   ]);
 
-  // Set initial system UI style for boot stability
-  SystemChrome.setSystemUIOverlayStyle(
-    const SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,
-      systemNavigationBarColor: Colors.transparent,
-      systemNavigationBarIconBrightness: Brightness.dark,
-    ),
-  );
+  // Request edge-to-edge display (Android 15+ enforces this; older versions need it explicitly)
+  await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
 
   try {
     await dotenv.load(fileName: 'assets/app.env');

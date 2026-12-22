@@ -120,29 +120,32 @@ Our Services are provided "as is." While we strive for 99.9% uptime, we make no 
 
     return Scaffold(
       appBar: AppBar(title: const Text('Privacy Policy'), centerTitle: false),
-      body: Markdown(
-        data: _markdownData,
-        selectable: true,
-        padding: const EdgeInsets.all(24),
-        styleSheet: MarkdownStyleSheet(
-          h1: textTheme.headlineMedium?.copyWith(
-            fontWeight: FontWeight.bold,
-            color: colorScheme.onSurface,
+      body: SafeArea(
+        top: false,
+        child: Markdown(
+          data: _markdownData,
+          selectable: true,
+          padding: const EdgeInsets.all(24),
+          styleSheet: MarkdownStyleSheet(
+            h1: textTheme.headlineMedium?.copyWith(
+              fontWeight: FontWeight.bold,
+              color: colorScheme.onSurface,
+            ),
+            h2: textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.bold,
+              color: colorScheme.primary,
+              height: 2.0,
+            ),
+            h3: textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.bold,
+              color: colorScheme.onSurfaceVariant,
+            ),
+            p: textTheme.bodyMedium?.copyWith(
+              height: 1.6,
+              color: colorScheme.onSurface.withValues(alpha: 0.8),
+            ),
+            listBullet: textTheme.bodyMedium,
           ),
-          h2: textTheme.titleLarge?.copyWith(
-            fontWeight: FontWeight.bold,
-            color: colorScheme.primary,
-            height: 2.0,
-          ),
-          h3: textTheme.titleMedium?.copyWith(
-            fontWeight: FontWeight.bold,
-            color: colorScheme.onSurfaceVariant,
-          ),
-          p: textTheme.bodyMedium?.copyWith(
-            height: 1.6,
-            color: colorScheme.onSurface.withValues(alpha: 0.8),
-          ),
-          listBullet: textTheme.bodyMedium,
         ),
       ),
     );

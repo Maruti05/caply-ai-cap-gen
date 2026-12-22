@@ -53,6 +53,7 @@ lib/
 - AdMob production IDs are in `lib/core/services/admob_service.dart:10-13`. Debug builds auto-use Google test IDs.
 - Flutter 3.50+: import Material widgets from `package:material_ui/material_ui.dart` (the old `package:flutter/material.dart` is deprecated). Markdown rendering uses `flutter_markdown_plus`.
 - Android builds use AGP 9.3.1, Kotlin 2.4.20, and Gradle 9.5. `android/gradle.properties` contains the Flutter migrator flags (`android.newDsl=false`, `android.builtInKotlin=false`) — keep them unless migrating the whole Android setup.
+- Edge-to-edge: `MainActivity` extends `FlutterFragmentActivity` and calls `enableEdgeToEdge()` after `super.onCreate()` (needed so Android < 15 also renders edge-to-edge and Play Console detects it). Keep the `androidx.activity.EdgeToEdge` keep rules in `android/app/proguard-rules.pro` or R8 inlines/renames the call and the Play warning returns. Do not set `statusBarColor` / `systemNavigationBarColor` / `systemNavigationBarDividerColor` in `SystemUiOverlayStyle`; those APIs are deprecated on Android 15+. Scaffold bodies without a bottom bar should use `SafeArea(top: false)`.
 - `lib/core/theme/app_theme.dart` uses `google_fonts` (requires internet on first run or cached fonts).
 - Empty directories: `lib/features/home/` — intentionally unused.
 

@@ -64,3 +64,8 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // Required for enableEdgeToEdge() (backward-compatible edge-to-edge on Android < 15).
+    implementation("androidx.activity:activity-ktx:1.13.1")
+}

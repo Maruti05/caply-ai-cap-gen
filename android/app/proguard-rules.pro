@@ -22,3 +22,13 @@
 -dontwarn com.google.android.play.core.tasks.**
 -dontwarn com.google.android.play.core.common.**
 
+# Keep AndroidX's edge-to-edge entry point as a real, un-renamed call site.
+# Without this, R8 inlines MainActivity's enableEdgeToEdge() call and renames
+# androidx.activity.EdgeToEdge, so Play Console's static check cannot find it
+# and keeps showing "Edge-to-edge may not display for all users".
+-keep class androidx.activity.EdgeToEdge {
+    public static *** enable*(...);
+}
+-keepnames class androidx.activity.ComponentActivity
+-keepnames class androidx.activity.SystemBarStyle
+

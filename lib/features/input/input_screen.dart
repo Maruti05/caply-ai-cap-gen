@@ -101,81 +101,84 @@ class _InputScreenState extends State<InputScreen> {
       appBar: AppBar(
         title: Text('New ${widget.actionType}', style: textTheme.titleLarge),
       ),
-      body: Stack(
-        children: [
-          SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  widget.actionType == 'Quotes'
-                      ? "What's the category?"
-                      : 'What is this about?',
-                  style: textTheme.titleLarge,
-                ),
-                const SizedBox(height: 16),
-                TextField(
-                  controller: _promptController,
-                  maxLines: 5,
-                  decoration: const InputDecoration(
-                    hintText: 'Enter your content...',
+      body: SafeArea(
+        top: false,
+        child: Stack(
+          children: [
+            SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    widget.actionType == 'Quotes'
+                        ? "What's the category?"
+                        : 'What is this about?',
+                    style: textTheme.titleLarge,
                   ),
-                ),
-                const SizedBox(height: 32),
-
-                Text('Tone & Style', style: textTheme.titleLarge),
-                const SizedBox(height: 16),
-
-                Wrap(
-                  spacing: 12,
-                  runSpacing: 12,
-                  children: _styles.map((style) {
-                    final isSelected = _selectedStyle == style;
-                    return ChoiceChip(
-                      label: Text(style),
-                      selected: isSelected,
-                      onSelected: (_) {
-                        setState(() => _selectedStyle = style);
-                      },
-                    );
-                  }).toList(),
-                ),
-
-                const SizedBox(height: 32),
-
-                SwitchListTile(
-                  title: const Text('Include Emojis'),
-                  value: _includeEmojis,
-                  onChanged: (v) => setState(() => _includeEmojis = v),
-                ),
-
-                SwitchListTile(
-                  title: const Text('Include Hashtags'),
-                  value: _includeHashtags,
-                  onChanged: (v) => setState(() => _includeHashtags = v),
-                ),
-
-                const SizedBox(height: 40),
-
-                SizedBox(
-                  width: double.infinity,
-                  height: 50,
-                  child: ElevatedButton(
-                    onPressed: _isLoading ? null : _generateContent,
-                    child: const Text('Generate'),
+                  const SizedBox(height: 16),
+                  TextField(
+                    controller: _promptController,
+                    maxLines: 5,
+                    decoration: const InputDecoration(
+                      hintText: 'Enter your content...',
+                    ),
                   ),
-                ),
-              ],
-            ),
-          ),
+                  const SizedBox(height: 32),
 
-          if (_isLoading)
-            Container(
-              color: Colors.black.withValues(alpha: 0.3),
-              child: const Center(child: CircularProgressIndicator()),
+                  Text('Tone & Style', style: textTheme.titleLarge),
+                  const SizedBox(height: 16),
+
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 12,
+                    children: _styles.map((style) {
+                      final isSelected = _selectedStyle == style;
+                      return ChoiceChip(
+                        label: Text(style),
+                        selected: isSelected,
+                        onSelected: (_) {
+                          setState(() => _selectedStyle = style);
+                        },
+                      );
+                    }).toList(),
+                  ),
+
+                  const SizedBox(height: 32),
+
+                  SwitchListTile(
+                    title: const Text('Include Emojis'),
+                    value: _includeEmojis,
+                    onChanged: (v) => setState(() => _includeEmojis = v),
+                  ),
+
+                  SwitchListTile(
+                    title: const Text('Include Hashtags'),
+                    value: _includeHashtags,
+                    onChanged: (v) => setState(() => _includeHashtags = v),
+                  ),
+
+                  const SizedBox(height: 40),
+
+                  SizedBox(
+                    width: double.infinity,
+                    height: 50,
+                    child: ElevatedButton(
+                      onPressed: _isLoading ? null : _generateContent,
+                      child: const Text('Generate'),
+                    ),
+                  ),
+                ],
+              ),
             ),
-        ],
+
+            if (_isLoading)
+              Container(
+                color: Colors.black.withValues(alpha: 0.3),
+                child: const Center(child: CircularProgressIndicator()),
+              ),
+          ],
+        ),
       ),
     );
   }
