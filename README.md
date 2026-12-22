@@ -7,13 +7,13 @@
   </p>
   <p>
     <a href="https://flutter.dev">
-      <img src="https://img.shields.io/badge/Flutter-3.29-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter" />
+      <img src="https://img.shields.io/badge/Flutter-3.50-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter" />
     </a>
     <a href="https://dart.dev">
-      <img src="https://img.shields.io/badge/Dart-3.11-0175C2?style=for-the-badge&logo=dart&logoColor=white" alt="Dart" />
+      <img src="https://img.shields.io/badge/Dart-3.14-0175C2?style=for-the-badge&logo=dart&logoColor=white" alt="Dart" />
     </a>
     <a href="https://groq.com">
-      <img src="https://img.shields.io/badge/Groq%20API-Llama%203.1%208B-F55036?style=for-the-badge&logo=meta&logoColor=white" alt="Groq API" />
+      <img src="https://img.shields.io/badge/Groq%20API-GPT--OSS%2020B-F55036?style=for-the-badge&logo=openai&logoColor=white" alt="Groq API" />
     </a>
     <a href="https://pub.dev/packages/provider">
       <img src="https://img.shields.io/badge/State-Provider-764ABC?style=for-the-badge&logo=flutter&logoColor=white" alt="Provider" />
@@ -37,7 +37,7 @@
 
 **Caply** is a next-generation, cross-platform mobile application that leverages **LLM inference at the edge** via the **Groq API** to generate high-quality social media content in real time. No backend infrastructure, no authentication overhead, no data persistence — just pure, distilled AI generation with local state management.
 
-Powered by the **Llama 3.1 8B Instant** model, Caply delivers sub-second content generation across four content verticals with an adaptive, zero-latency architecture.
+Powered by the **GPT-OSS 20B** (`openai/gpt-oss-20b`) model, Caply delivers sub-second content generation across four content verticals with an adaptive, zero-latency architecture.
 
 ---
 
@@ -64,7 +64,7 @@ graph TD
     A --> C[Hooks Local State]
     B --> D[ThemeProvider]
     C --> E[AiService]
-    E --> F[Groq API / Llama 3.1 8B]
+    E --> F[Groq API / GPT-OSS 20B]
     A --> G[AdMob Service]
     A --> H[Consent Manager]
     D --> I[SharedPreferences]
@@ -123,13 +123,13 @@ lib/
 
 | Layer | Technology | Purpose |
 |-------|-----------|---------|
-| **Framework** | Flutter 3.29 + Dart 3.11 | Cross-platform UI |
+| **Framework** | Flutter 3.50 + Dart 3.14 | Cross-platform UI |
 | **State** | Provider + flutter_hooks | Minimal, composable state |
-| **AI** | Groq API (Llama 3.1 8B Instant) | Real-time LLM inference |
+| **AI** | Groq API (GPT-OSS 20B) | Real-time LLM inference |
 | **Storage** | SharedPreferences | Local persistence only |
-| **Monetization** | Google AdMob 8.0 | Adaptive banners |
+| **Monetization** | Google AdMob 9.3 | Adaptive banners |
 | **Typography** | Google Fonts (Plus Jakarta Sans, Manrope) | Custom type system |
-| **Animations** | animations 2.x (Shared Axis Transitions) | Fluid page transitions |
+| **Animations** | animations 3.x (Shared Axis Transitions) | Fluid page transitions |
 | **Sharing** | share_plus 13.x | Native share sheet |
 | **Icons** | Font Awesome 11.x + Material Icons | Comprehensive iconography |
 | **Consent** | Google User Messaging Platform | GDPR compliance |
@@ -140,8 +140,7 @@ lib/
 
 ### Prerequisites
 
-- Flutter SDK `^3.11.4`
-- Dart SDK `^3.11.4`
+- Flutter SDK `3.50` (Dart SDK `^3.14.0`)
 - A [Groq API key](https://console.groq.com)
 
 ### Setup
@@ -154,11 +153,9 @@ cd caply
 # 2. Install dependencies
 flutter pub get
 
-# 3. Configure environment
-cat > .env << EOF
-GROQ_API_KEY=gsk_your_key_here
-GROQ_API_URL=https://api.groq.com/openai/v1/chat/completions
-EOF
+# 3. Configure environment (never commit the real file)
+cp assets/app.env.example assets/app.env
+# Edit assets/app.env and set your GROQ_API_KEY
 
 # 4. Run
 flutter run
@@ -188,11 +185,11 @@ flutter build macos
 # Run all tests
 flutter test
 
-# Run integration test (requires .env)
+# Run integration test (requires assets/app.env)
 flutter test test/core/utils/ai_service_test.dart
 ```
 
-> ⚠️ The stock `test/widget_test.dart` is a scaffold default — use the live AI integration test instead.
+> Note: `assets/app.env` is gitignored (copy from `assets/app.env.example`). The `.env` filename is avoided as an app asset because Android's AGP 9 asset merger strips dotfiles from the APK.
 
 ---
 

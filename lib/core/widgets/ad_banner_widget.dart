@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
+
 import '../services/admob_service.dart';
 
 class AdBannerWidget extends StatefulWidget {
@@ -59,7 +60,9 @@ class _AdBannerWidgetState extends State<AdBannerWidget> {
             _bannerAd = null;
             _isLoaded = false;
             _isLoading = false;
-            debugPrint('[AdBanner] Failed: code=${error.code} message=${error.message}');
+            debugPrint(
+              '[AdBanner] Failed: code=${error.code} message=${error.message}',
+            );
             _safeSetState();
             _scheduleRetry();
           },

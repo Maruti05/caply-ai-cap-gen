@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 
 class PrivacyPolicyScreen extends StatelessWidget {
   const PrivacyPolicyScreen({super.key});
@@ -140,7 +140,7 @@ Our Services are provided "as is." While we strive for 99.9% uptime, we make no 
           ),
           p: textTheme.bodyMedium?.copyWith(
             height: 1.6,
-            color: colorScheme.onSurface.withOpacity(0.8),
+            color: colorScheme.onSurface.withValues(alpha: 0.8),
           ),
           listBullet: textTheme.bodyMedium,
         ),

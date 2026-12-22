@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
   static const _primaryColor = Color(0xFF6750A4);
-  
+
   static final lightTheme = ThemeData(
     useMaterial3: true,
     colorScheme: ColorScheme.fromSeed(
@@ -30,9 +30,7 @@ class AppTheme {
     cardTheme: CardThemeData(
       color: Colors.white,
       elevation: 0,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(24),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
@@ -71,9 +69,7 @@ class AppTheme {
     ),
     cardTheme: CardThemeData(
       elevation: 0,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(24),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
@@ -101,17 +97,11 @@ class AppTheme {
       fontSize: 18,
       fontWeight: FontWeight.w600,
     ),
-    bodyLarge: GoogleFonts.manrope(
-      fontSize: 16,
-      fontWeight: FontWeight.normal,
-    ),
+    bodyLarge: GoogleFonts.manrope(fontSize: 16, fontWeight: FontWeight.normal),
     bodyMedium: GoogleFonts.manrope(
       fontSize: 14,
       fontWeight: FontWeight.normal,
     ),
-    labelLarge: GoogleFonts.manrope(
-      fontSize: 14,
-      fontWeight: FontWeight.w500,
-    ),
+    labelLarge: GoogleFonts.manrope(fontSize: 14, fontWeight: FontWeight.w500),
   );
 }

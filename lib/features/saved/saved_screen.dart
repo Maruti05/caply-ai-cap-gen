@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+
 import 'dart:convert';
+
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -28,8 +30,8 @@ class _SavedScreenState extends State<SavedScreen> {
   Future<void> _loadSavedItems() async {
     final prefs = await SharedPreferences.getInstance();
     final savedList = prefs.getStringList('saved_items') ?? [];
-    
-    Map<String, List<Map<String, dynamic>>> grouped = {
+
+    final Map<String, List<Map<String, dynamic>>> grouped = {
       'Caption': [],
       'Bio': [],
       'Quotes': [],
@@ -60,11 +62,12 @@ class _SavedScreenState extends State<SavedScreen> {
   Future<void> _deleteItem(Map<String, dynamic> item) async {
     final prefs = await SharedPreferences.getInstance();
     final savedList = prefs.getStringList('saved_items') ?? [];
-    
+
     savedList.removeWhere((s) {
       try {
         final decoded = json.decode(s);
-        return decoded['content'] == item['content'] && decoded['type'] == item['type'];
+        return decoded['content'] == item['content'] &&
+            decoded['type'] == item['type'];
       } catch (_) {
         return s == item['content'];
       }
@@ -72,7 +75,7 @@ class _SavedScreenState extends State<SavedScreen> {
 
     await prefs.setStringList('saved_items', savedList);
     _loadSavedItems(); // Reload
-    
+
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -95,7 +98,7 @@ class _SavedScreenState extends State<SavedScreen> {
   }
 
   void _shareContent(String content) {
-    Share.share(content);
+    SharePlus.instance.share(ShareParams(text: content));
   }
 
   @override
@@ -153,9 +156,11 @@ class _SavedScreenState extends State<SavedScreen> {
 
         return Container(
           decoration: BoxDecoration(
-            color: colorScheme.surfaceContainerHighest.withOpacity(0.5),
+            color: colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
             borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: colorScheme.outlineVariant.withOpacity(0.3)),
+            border: Border.all(
+              color: colorScheme.outlineVariant.withValues(alpha: 0.3),
+            ),
           ),
           child: Padding(
             padding: const EdgeInsets.all(24.0),
@@ -163,10 +168,13 @@ class _SavedScreenState extends State<SavedScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  content, 
-                  style: type == 'Quotes' 
-                    ? textTheme.titleMedium?.copyWith(fontStyle: FontStyle.italic, color: colorScheme.primary)
-                    : textTheme.bodyLarge
+                  content,
+                  style: type == 'Quotes'
+                      ? textTheme.titleMedium?.copyWith(
+                          fontStyle: FontStyle.italic,
+                          color: colorScheme.primary,
+                        )
+                      : textTheme.bodyLarge,
                 ),
                 const SizedBox(height: 24),
                 Row(
@@ -174,17 +182,29 @@ class _SavedScreenState extends State<SavedScreen> {
                   children: [
                     IconButton(
                       onPressed: () => _copyToClipboard(content),
-                      icon: Icon(Icons.copy_rounded, color: colorScheme.primary, size: 20),
+                      icon: Icon(
+                        Icons.copy_rounded,
+                        color: colorScheme.primary,
+                        size: 20,
+                      ),
                       tooltip: 'Copy',
                     ),
                     IconButton(
                       onPressed: () => _shareContent(content),
-                      icon: Icon(Icons.share_rounded, color: colorScheme.primary, size: 20),
+                      icon: Icon(
+                        Icons.share_rounded,
+                        color: colorScheme.primary,
+                        size: 20,
+                      ),
                       tooltip: 'Share',
                     ),
                     IconButton(
                       onPressed: () => _deleteItem(item),
-                      icon: const Icon(Icons.delete_outline_rounded, color: Colors.red, size: 20),
+                      icon: const Icon(
+                        Icons.delete_outline_rounded,
+                        color: Colors.red,
+                        size: 20,
+                      ),
                       tooltip: 'Delete',
                     ),
                   ],
@@ -197,16 +217,26 @@ class _SavedScreenState extends State<SavedScreen> {
     );
   }
 
-  Widget _buildEmptyState(TextTheme textTheme, ColorScheme colorScheme, String type) {
+  Widget _buildEmptyState(
+    TextTheme textTheme,
+    ColorScheme colorScheme,
+    String type,
+  ) {
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.folder_open_rounded, size: 64, color: colorScheme.primary.withOpacity(0.1)),
+          Icon(
+            Icons.folder_open_rounded,
+            size: 64,
+            color: colorScheme.primary.withValues(alpha: 0.1),
+          ),
           const SizedBox(height: 16),
           Text(
             'No saved ${type.toLowerCase()}s',
-            style: textTheme.titleMedium?.copyWith(color: colorScheme.onSurfaceVariant),
+            style: textTheme.titleMedium?.copyWith(
+              color: colorScheme.onSurfaceVariant,
+            ),
           ),
         ],
       ),

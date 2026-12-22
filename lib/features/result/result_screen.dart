@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+
 import 'dart:convert';
+
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -81,7 +83,7 @@ class _ResultScreenState extends State<ResultScreen> {
   }
 
   void _shareContent(String content) {
-    Share.share(content);
+    SharePlus.instance.share(ShareParams(text: content));
   }
 
   @override
@@ -114,7 +116,8 @@ class _ResultScreenState extends State<ResultScreen> {
               child: ListView.separated(
                 padding: const EdgeInsets.all(24.0),
                 itemCount: widget.results.length,
-                separatorBuilder: (context, index) => const SizedBox(height: 16),
+                separatorBuilder: (context, index) =>
+                    const SizedBox(height: 16),
                 itemBuilder: (context, index) {
                   final content = widget.results[index];
                   final isSaved = _savedIndices.contains(index);
@@ -125,7 +128,7 @@ class _ResultScreenState extends State<ResultScreen> {
                       borderRadius: BorderRadius.circular(24),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.02),
+                          color: Colors.black.withValues(alpha: 0.02),
                           blurRadius: 10,
                           offset: const Offset(0, 4),
                         ),
@@ -137,7 +140,9 @@ class _ResultScreenState extends State<ResultScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            widget.actionType == 'Quotes' ? '"$content"' : content,
+                            widget.actionType == 'Quotes'
+                                ? '"$content"'
+                                : content,
                             style: widget.actionType == 'Quotes'
                                 ? textTheme.headlineSmall?.copyWith(
                                     fontStyle: FontStyle.italic,
@@ -171,8 +176,12 @@ class _ResultScreenState extends State<ResultScreen> {
                                     ? null
                                     : () => _saveLocally(content, index),
                                 icon: Icon(
-                                  isSaved ? Icons.favorite : Icons.favorite_border,
-                                  color: isSaved ? Colors.red : colorScheme.primary,
+                                  isSaved
+                                      ? Icons.favorite
+                                      : Icons.favorite_border,
+                                  color: isSaved
+                                      ? Colors.red
+                                      : colorScheme.primary,
                                 ),
                                 tooltip: 'Save',
                               ),
@@ -191,7 +200,7 @@ class _ResultScreenState extends State<ResultScreen> {
                 'Disclaimer: AI-generated content may be inaccurate or inappropriate. Please review and edit before posting.',
                 textAlign: TextAlign.center,
                 style: textTheme.labelSmall?.copyWith(
-                  color: colorScheme.onSurfaceVariant.withOpacity(0.6),
+                  color: colorScheme.onSurfaceVariant.withValues(alpha: 0.6),
                 ),
               ),
             ),

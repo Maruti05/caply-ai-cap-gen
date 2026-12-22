@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:http/http.dart' as http;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
@@ -15,8 +16,10 @@ class AppException implements Exception {
 
 class AiService {
   String get _apiKey => dotenv.get('GROQ_API_KEY', fallback: '');
-  String get _apiUrl =>
-      dotenv.get('GROQ_API_URL', fallback: 'https://api.groq.com/openai/v1/chat/completions');
+  String get _apiUrl => dotenv.get(
+    'GROQ_API_URL',
+    fallback: 'https://api.groq.com/openai/v1/chat/completions',
+  );
 
   /// Retry wrapper for network calls
   Future<http.Response> _postWithRetry(
@@ -91,7 +94,7 @@ Example:
           'Authorization': 'Bearer $_apiKey',
         },
         jsonEncode({
-          'model': 'llama-3.1-8b-instant',
+          'model': 'openai/gpt-oss-20b',
           'messages': [
             {'role': 'system', 'content': systemPrompt},
             {'role': 'user', 'content': prompt},

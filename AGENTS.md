@@ -2,7 +2,7 @@
 
 ## What this is
 
-AI-powered social media caption/bio/quote generator. No backend, no auth, no database — all state is local via `SharedPreferences`. Groq API (llama-3.1-8b-instant) via REST.
+AI-powered social media caption/bio/quote generator. No backend, no auth, no database — all state is local via `SharedPreferences`. Groq API (openai/gpt-oss-20b) via REST.
 
 ## Key structure
 
@@ -49,9 +49,10 @@ lib/
 
 ## Dev quirks
 
-- `.env` required at project root with `GROQ_API_KEY` and `GROQ_API_URL`. Already tracked — do not commit real keys.
+- `assets/app.env` required with `GROQ_API_KEY` and `GROQ_API_URL` (copy from tracked `assets/app.env.example`). It is gitignored — do not commit real keys. The non-dot filename is intentional: AGP 9's asset merge strips dotfiles such as `.env` from the APK, which leaves the app stuck on the splash screen.
 - AdMob production IDs are in `lib/core/services/admob_service.dart:10-13`. Debug builds auto-use Google test IDs.
-- The stock widget test (`test/widget_test.dart`) is **stale** — it tests a counter app that doesn't exist. Don't rely on it.
+- Flutter 3.50+: import Material widgets from `package:material_ui/material_ui.dart` (the old `package:flutter/material.dart` is deprecated). Markdown rendering uses `flutter_markdown_plus`.
+- Android builds use AGP 9.3.1, Kotlin 2.4.20, and Gradle 9.5. `android/gradle.properties` contains the Flutter migrator flags (`android.newDsl=false`, `android.builtInKotlin=false`) — keep them unless migrating the whole Android setup.
 - `lib/core/theme/app_theme.dart` uses `google_fonts` (requires internet on first run or cached fonts).
 - Empty directories: `lib/features/home/` — intentionally unused.
 
@@ -66,4 +67,7 @@ Run `dart format .` after writing Dart code.
 
 ## Tests
 
-One meaningful test: `test/core/utils/ai_service_test.dart` — live integration test that calls the real Groq API. Requires `.env` file at project root. Run with `flutter test`.
+- `test/widget_test.dart` — widget smoke test for `LoadingScreen` (no network required).
+- `test/core/utils/ai_service_test.dart` — live integration test that calls the real Groq API. Requires `assets/app.env` (copy from `assets/app.env.example`).
+
+Run both with `flutter test`.

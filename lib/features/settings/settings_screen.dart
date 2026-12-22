@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
+
 import '../../core/providers/theme_provider.dart';
 import 'privacy_policy_screen.dart';
 
@@ -72,8 +73,11 @@ class SettingsScreen extends StatelessWidget {
                     leading: const Icon(Icons.share_outlined),
                     title: const Text('Share this application'),
                     onTap: () {
-                      Share.share(
-                        'Check out Caply! Generate amazing captions, bios, and quotes with AI: $_appLink',
+                      SharePlus.instance.share(
+                        ShareParams(
+                          text:
+                              'Check out Caply! Generate amazing captions, bios, and quotes with AI: $_appLink',
+                        ),
                       );
                     },
                     shape: const RoundedRectangleBorder(
